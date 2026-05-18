@@ -1,0 +1,144 @@
+<section class="pcompare">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+    </div>
+    <div class="pcompare-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'option' -%}
+          <div class="pcompare-card{% if block.settings.featured %} pcompare-featured{% endif %} reveal-up" {{ block.shopify_attributes }}>
+            {%- if block.settings.featured -%}<span class="pcompare-pin">{{ block.settings.pin_text }}</span>{%- endif -%}
+            <h3>{{ block.settings.title }}</h3>
+            {%- if block.settings.subtitle != blank -%}<p class="pcompare-sub">{{ block.settings.subtitle }}</p>{%- endif -%}
+            <ul>
+              {%- if block.settings.bullet_1 != blank -%}<li>{{ block.settings.bullet_1 }}</li>{%- endif -%}
+              {%- if block.settings.bullet_2 != blank -%}<li>{{ block.settings.bullet_2 }}</li>{%- endif -%}
+              {%- if block.settings.bullet_3 != blank -%}<li>{{ block.settings.bullet_3 }}</li>{%- endif -%}
+              {%- if block.settings.bullet_4 != blank -%}<li>{{ block.settings.bullet_4 }}</li>{%- endif -%}
+              {%- if block.settings.bullet_5 != blank -%}<li>{{ block.settings.bullet_5 }}</li>{%- endif -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP comparison cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Vs. everything else"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Why nightly Nevra outperforms."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "option",
+      "name": "Comparison card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Magnesium pills"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "text",
+          "id": "bullet_1",
+          "label": "Bullet 1",
+          "default": "Takes weeks to feel"
+        },
+        {
+          "type": "text",
+          "id": "bullet_2",
+          "label": "Bullet 2",
+          "default": "Stomach side effects"
+        },
+        {
+          "type": "text",
+          "id": "bullet_3",
+          "label": "Bullet 3"
+        },
+        {
+          "type": "text",
+          "id": "bullet_4",
+          "label": "Bullet 4"
+        },
+        {
+          "type": "text",
+          "id": "bullet_5",
+          "label": "Bullet 5"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured (Nevra) card",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "pin_text",
+          "label": "Pin text (if featured)",
+          "default": "NEVRA"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "PDP comparison cards",
+      "blocks": [
+        {
+          "type": "option",
+          "settings": {
+            "title": "Magnesium pills",
+            "bullet_1": "Takes weeks to feel",
+            "bullet_2": "Stomach side effects",
+            "bullet_3": "Easy to forget",
+            "featured": false
+          }
+        },
+        {
+          "type": "option",
+          "settings": {
+            "title": "Nevra",
+            "bullet_1": "Calm in minutes",
+            "bullet_2": "Botanical, topical",
+            "bullet_3": "Sinks in cleanly",
+            "bullet_4": "30-night guarantee",
+            "featured": true,
+            "pin_text": "BEST"
+          }
+        },
+        {
+          "type": "option",
+          "settings": {
+            "title": "Compression socks",
+            "bullet_1": "Hot and uncomfortable",
+            "bullet_2": "Bunches at night",
+            "bullet_3": "Doesn't address the feeling",
+            "featured": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

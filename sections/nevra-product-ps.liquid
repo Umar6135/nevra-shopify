@@ -1,0 +1,124 @@
+<section class="ps">
+  <div class="wrap ps-grid">
+    <div class="ps-col ps-problem reveal-up">
+      <p class="eyebrow">{{ section.settings.problem_eyebrow }}</p>
+      <h3>{{ section.settings.problem_title }}</h3>
+      <ul>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'problem_item' -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+    <div class="ps-col ps-solution reveal-up">
+      <p class="eyebrow">{{ section.settings.solution_eyebrow }}</p>
+      <h3>{{ section.settings.solution_title }}</h3>
+      <ul>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'solution_item' -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP problem \u2192 solution",
+  "settings": [
+    {
+      "type": "text",
+      "id": "problem_eyebrow",
+      "label": "Problem eyebrow",
+      "default": "Most nights"
+    },
+    {
+      "type": "text",
+      "id": "problem_title",
+      "label": "Problem title",
+      "default": "The usual story"
+    },
+    {
+      "type": "text",
+      "id": "solution_eyebrow",
+      "label": "Solution eyebrow",
+      "default": "With Nevra"
+    },
+    {
+      "type": "text",
+      "id": "solution_title",
+      "label": "Solution title",
+      "default": "What actually shifts"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "problem_item",
+      "name": "Problem item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Restless legs"
+        }
+      ]
+    },
+    {
+      "type": "solution_item",
+      "name": "Solution item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Calm by minute 5"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "PDP problem \u2192 solution",
+      "blocks": [
+        {
+          "type": "problem_item",
+          "settings": {
+            "text": "Tossing for hours"
+          }
+        },
+        {
+          "type": "problem_item",
+          "settings": {
+            "text": "Magnesium pills that don't work"
+          }
+        },
+        {
+          "type": "problem_item",
+          "settings": {
+            "text": "Compression socks that bunch"
+          }
+        },
+        {
+          "type": "solution_item",
+          "settings": {
+            "text": "Calm legs in minutes"
+          }
+        },
+        {
+          "type": "solution_item",
+          "settings": {
+            "text": "Botanical actives that absorb fast"
+          }
+        },
+        {
+          "type": "solution_item",
+          "settings": {
+            "text": "A ritual you'll actually keep"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

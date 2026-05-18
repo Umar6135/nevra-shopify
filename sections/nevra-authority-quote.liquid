@@ -1,0 +1,31 @@
+<div class="auth-line">
+  <div class="narrow">
+    <p>{{ section.settings.quote }}</p>
+    {%- if section.settings.credit != blank -%}<span class="credit">{{ section.settings.credit }}</span>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Authority quote",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "quote",
+      "label": "Quote",
+      "default": "<p>\"Made for the kind of nights that aren't easy.<br/>Soft, fast-absorbing, and gentle enough for daily use.\"</p>"
+    },
+    {
+      "type": "text",
+      "id": "credit",
+      "label": "Credit",
+      "default": "Formulated with cosmetic chemists & botanical specialists"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Authority quote"
+    }
+  ]
+}
+{% endschema %}

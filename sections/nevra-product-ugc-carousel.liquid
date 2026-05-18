@@ -1,0 +1,102 @@
+<section class="ugc">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+    </div>
+    <div class="ugc-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'tile' -%}
+          <div class="ugc-tile reveal-up" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.caption | escape }}" style="width:100%;height:100%;object-fit:cover">
+            {%- else -%}
+              <div style="background:var(--sand);aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--grey)">Add UGC photo</div>
+            {%- endif -%}
+            {%- if block.settings.caption != blank -%}<div class="ugc-caption">{{ block.settings.caption }}</div>{%- endif -%}
+            {%- if block.settings.handle != blank -%}<div class="ugc-handle">{{ block.settings.handle }}</div>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP UGC",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "From the community"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Tag #NevraNights to be featured."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "UGC tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Handle (@example)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "PDP UGC",
+      "blocks": [
+        {
+          "type": "tile",
+          "settings": {
+            "caption": "Three weeks in, sleeping through.",
+            "handle": "@quietreader"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "caption": "Nightstand essential.",
+            "handle": "@stillsundays"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "caption": "Finally, something that actually works.",
+            "handle": "@inthestillness"
+          }
+        },
+        {
+          "type": "tile",
+          "settings": {
+            "caption": "Bedtime ritual unlocked.",
+            "handle": "@m.gardens"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

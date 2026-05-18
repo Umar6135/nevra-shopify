@@ -1,0 +1,113 @@
+<section class="sub-value">
+  <div class="wrap sub-value-grid">
+    <div class="sub-value-copy reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+      <p style="color:var(--grey);font-size:18px;line-height:1.7;margin-top:14px">{{ section.settings.body }}</p>
+    </div>
+    <div class="sub-value-list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'perk' -%}
+          <div class="sub-perk reveal-up" {{ block.shopify_attributes }}>
+            <div class="sub-perk-icon">
+              {%- if block.settings.icon != blank -%}<img src="{{ block.settings.icon | image_url: width: 60 }}" alt="" width="30" height="30">{%- else -%}
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+              {%- endif -%}
+            </div>
+            <div>
+              <h4>{{ block.settings.title }}</h4>
+              <p>{{ block.settings.body }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP subscription value",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Subscribe & Save"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "20% off, every month, no friction."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>One jar per month, automatically. Skip a delivery, switch frequency, or cancel in one click\u2014from your account, in any order email.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Perk",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon (optional)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Save 20% every order"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "The lowest price we offer\u2014no codes, no waiting for sales."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "PDP subscription value",
+      "blocks": [
+        {
+          "type": "perk",
+          "settings": {
+            "title": "Save 20% every order",
+            "body": "The lowest price we offer\u2014no codes, no waiting for sales."
+          }
+        },
+        {
+          "type": "perk",
+          "settings": {
+            "title": "Free shipping",
+            "body": "On every subscription order, every time."
+          }
+        },
+        {
+          "type": "perk",
+          "settings": {
+            "title": "One-click control",
+            "body": "Skip, swap, or cancel from your account in seconds."
+          }
+        },
+        {
+          "type": "perk",
+          "settings": {
+            "title": "30-night guarantee",
+            "body": "Try Nevra for a month. Don't love it? Get every penny back."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

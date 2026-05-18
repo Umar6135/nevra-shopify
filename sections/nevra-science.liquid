@@ -1,0 +1,30 @@
+<section class="science">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+      {%- if section.settings.intro != blank -%}<p class="head-intro" style="color:var(--grey);max-width:640px;margin:18px auto 0;font-size:18px;line-height:1.7">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+    <div class="science-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'pillar' -%}
+          <div class="science-card reveal-up" {{ block.shopify_attributes }}>
+            <div class="science-illustration">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title | escape }}" style="width:100%;border-radius:var(--radius)">
+              {%- else -%}
+                <div class="science-placeholder" style="background:var(--sand);aspect-ratio:4/3;border-radius:var(--radius)"></div>
+              {%- endif -%}
+            </div>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.body }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{"name":"The science","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"The science"},{"type":"text","id":"headline","label":"Headline","default":"Three pillars of botanical comfort."},{"type":"textarea","id":"intro","label":"Intro"}],"blocks":[{"type":"pillar","name":"Pillar","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"title","label":"Title","default":"Magnesium"},{"type":"textarea","id":"body","label":"Body","default":"A mineral your muscles actually crave at night."}]}],"max_blocks":8,"presets":[{"name":"The science","blocks":[{"type":"pillar","settings":{"title":"Magnesium","body":"A mineral your muscles actually crave at night."}},{"type":"pillar","settings":{"title":"Menthol + camphor","body":"A clean cooling sensation, never harsh, never numbing."}},{"type":"pillar","settings":{"title":"Botanical infusions","body":"Arnica, lavender, and chamomile—gentle, plant-derived support."}}]}]}
+{% endschema %}

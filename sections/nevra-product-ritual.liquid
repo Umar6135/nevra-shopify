@@ -1,0 +1,111 @@
+<section class="ritual">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+    </div>
+    <div class="ritual-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'card' -%}
+          <div class="ritual-card reveal-up" {{ block.shopify_attributes }}>
+            <div class="ritual-image">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.title | escape }}" style="width:100%;height:100%;object-fit:cover">
+              {%- else -%}
+                <div style="background:var(--sand);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:var(--grey)">Add image</div>
+              {%- endif -%}
+            </div>
+            <div class="ritual-copy">
+              {%- if block.settings.tag != blank -%}<span class="ritual-tag">{{ block.settings.tag }}</span>{%- endif -%}
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.body }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP ritual cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Your nightly ritual"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "A small moment, every night."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Ritual card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Lifestyle image"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "default": "Step 1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Wind down"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "Cue your body that the day is ending\u2014dim the lights, put on a podcast, slow down."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "PDP ritual cards",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "tag": "Step 1",
+            "title": "Wind down",
+            "body": "Cue your body that the day is ending. Dim the lights, slow down."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "tag": "Step 2",
+            "title": "Apply Nevra",
+            "body": "Massage a quarter-size amount into feet and lower legs."
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "tag": "Step 3",
+            "title": "Rest deeper",
+            "body": "Slide into bed and let the botanicals do their gentle work."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

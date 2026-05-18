@@ -1,0 +1,143 @@
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+      <div class="rating-strip">
+        <span class="stars">{{ section.settings.stars }}</span>
+        <span class="rating-num">{{ section.settings.rating }}</span>
+        <span class="rating-count">{{ section.settings.review_count }}</span>
+      </div>
+    </div>
+    <div class="review-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'review' -%}
+          <div class="review-card reveal-up" {{ block.shopify_attributes }}>
+            <div class="review-stars">{{ block.settings.stars }}</div>
+            <h4>{{ block.settings.title }}</h4>
+            <p>{{ block.settings.body }}</p>
+            <div class="review-meta">
+              {%- if block.settings.photo != blank -%}
+                <img src="{{ block.settings.photo | image_url: width: 80 }}" alt="" width="32" height="32" style="border-radius:50%">
+              {%- endif -%}
+              <span><strong>{{ block.settings.author }}</strong>{%- if block.settings.verified -%} · <span style="color:var(--sage)">Verified buyer</span>{%- endif -%}</span>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "From real people"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "4,287 verified five-star reviews."
+    },
+    {
+      "type": "text",
+      "id": "stars",
+      "label": "Stars",
+      "default": "\u2605 \u2605 \u2605 \u2605 \u2605"
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Average rating",
+      "default": "4.9 / 5"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Count text",
+      "default": "4,287 reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo (optional)"
+        },
+        {
+          "type": "text",
+          "id": "stars",
+          "label": "Stars",
+          "default": "\u2605 \u2605 \u2605 \u2605 \u2605"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Finally, something that works."
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "I'd given up on creams. Three nights with Nevra and I forgot what restless legs felt like."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Jamie L."
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified buyer",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "title": "First quiet nights in years",
+            "body": "I've tried compression, magnesium, the works. Nevra is the only thing that actually quieted my legs.",
+            "author": "Margaret P."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Feels like a real product",
+            "body": "Sinks in fast, the scent is subtle, and the relief shows up within minutes. Worth every penny.",
+            "author": "Devon C."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "My partner uses it now too",
+            "body": "Started using it for restless feet. Now we both keep a tube on the nightstand.",
+            "author": "Anna T."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-thumb">
+    {%- if section.settings.thumb != blank -%}
+      <img src="{{ section.settings.thumb | image_url: width: 120 }}" alt="" width="22" height="22">
+    {%- else -%}
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2h6v3h-6Z"/><path d="M8 5h8v15a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2Z"/></svg>
+    {%- endif -%}
+  </div>
+  <div class="sticky-info">
+    <div class="l1" id="stickyTitle">{{ section.settings.title }}</div>
+    <div class="l2" id="stickySub">{{ section.settings.subtitle }}</div>
+  </div>
+  <a href="{% render 'nevra-pdp-url' %}" class="btn btn-primary">{{ section.settings.cta_text }}</a>
+</div>
+
+{% schema %}
+{
+  "name": "Sticky mobile CTA",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "thumb",
+      "label": "Thumbnail (optional)"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title line",
+      "default": "3 Tubes \u00b7 Subscribe & Save"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "$84 \u2014 30-night guarantee"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button text",
+      "default": "Add to Cart"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sticky mobile CTA"
+    }
+  ]
+}
+{% endschema %}

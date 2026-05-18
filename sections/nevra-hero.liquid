@@ -1,0 +1,247 @@
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="stars">{{ section.settings.stars }}</span>
+        <span class="count">{{ section.settings.review_count }}</span>
+      </div>
+      <h1 class="display">{{ section.settings.headline }}</h1>
+      <p class="hero-sub">{{ section.settings.subhead }}</p>
+      <div class="hero-cta-row">
+        <a href="{{ section.settings.primary_cta_url | default: '/products/nevra' }}" class="btn btn-primary">
+          {{ section.settings.primary_cta_text }}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        {%- if section.settings.secondary_cta_text != blank -%}
+        <a href="{{ section.settings.secondary_cta_url }}" class="btn btn-ghost">{{ section.settings.secondary_cta_text }}</a>
+        {%- endif -%}
+      </div>
+      <div class="hero-trust">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'trust' -%}
+          <span class="tt" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != blank -%}
+              <img src="{{ block.settings.icon | image_url: width: 36 }}" alt="" width="18" height="18">
+            {%- else -%}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-5 8-12V4l-8-2-8 2v6c0 7 8 12 8 12Z"/></svg>
+            {%- endif -%}
+            {{ block.settings.label }}
+          </span>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-bg" style="background:{{ section.settings.art_bg_color }}"></div>
+      {%- if section.settings.hero_image != blank -%}
+        <img src="{{ section.settings.hero_image | image_url: width: 1200 }}" alt="{{ section.settings.headline | strip_html | escape }}" class="hero-art-tube" style="width:58%;display:block;margin:0 auto">
+      {%- else -%}
+        <div class="hero-art-tube">
+          <svg viewBox="0 0 220 340" width="58%" style="filter:drop-shadow(0 24px 40px rgba(31,42,68,.18))">
+            <defs>
+              <linearGradient id="tubeg" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#FBF7F1"/><stop offset="55%" stop-color="#EFE7DC"/><stop offset="100%" stop-color="#E4D9C7"/></linearGradient>
+              <linearGradient id="tubeshine" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".6"/><stop offset="60%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="capg" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#2A3552"/><stop offset="100%" stop-color="#1F2A44"/></linearGradient>
+            </defs>
+            <path d="M40 75 L40 305 Q40 325 60 325 L160 325 Q180 325 180 305 L180 75 Z" fill="url(#tubeg)"/>
+            <path d="M40 75 Q110 60 180 75" fill="#E4D9C7"/>
+            <rect x="60" y="22" width="100" height="58" rx="6" fill="url(#capg)"/>
+            <rect x="60" y="22" width="100" height="6" rx="2" fill="#3B466A" opacity=".5"/>
+            <path d="M55 95 L55 290 Q55 308 70 308 L82 308 L82 95 Z" fill="url(#tubeshine)"/>
+            <text x="110" y="180" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="28" font-weight="500" letter-spacing="8" fill="#1F2A44">{{ section.settings.tube_wordmark }}</text>
+            <text x="110" y="208" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" letter-spacing="3" fill="#5A6072">{{ section.settings.tube_subtitle }}</text>
+            <line x1="78" y1="222" x2="142" y2="222" stroke="#C46A4A" stroke-width="1"/>
+            <text x="110" y="244" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" letter-spacing="2" fill="#5A6072">{{ section.settings.tube_usage }}</text>
+            <text x="110" y="288" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" letter-spacing="2" fill="#8A8F9B">{{ section.settings.tube_size }}</text>
+          </svg>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.chip_text != blank -%}<span class="chip">{{ section.settings.chip_text }}</span>{%- endif -%}
+      {%- if section.settings.badge_text != blank -%}
+      <div class="badge">
+        <div class="dot">
+          {%- if section.settings.badge_icon != blank -%}
+            <img src="{{ section.settings.badge_icon | image_url: width: 40 }}" alt="" width="20" height="20">
+          {%- else -%}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-5 8-12V4l-8-2-8 2v6c0 7 8 12 8 12Z"/></svg>
+          {%- endif -%}
+        </div>
+        <span>{{ section.settings.badge_text }}</span>
+      </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Headline area"
+    },
+    {
+      "type": "text",
+      "id": "stars",
+      "label": "Stars",
+      "default": "\u2605 \u2605 \u2605 \u2605 \u2605"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count",
+      "default": "4,287 verified reviews"
+    },
+    {
+      "type": "richtext",
+      "id": "headline",
+      "label": "Headline (HTML)",
+      "default": "<p>Daily comfort for restless <em>feet & legs.</em></p>"
+    },
+    {
+      "type": "textarea",
+      "id": "subhead",
+      "label": "Subhead",
+      "default": "A gentle, fast-absorbing botanical cream made for the tingling, burning, and restless feelings that won't let you rest."
+    },
+    {
+      "type": "header",
+      "content": "Call to action"
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_text",
+      "label": "Primary CTA text",
+      "default": "Try Nevra Risk-Free"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_url",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_text",
+      "label": "Secondary CTA text",
+      "default": "Read 4,200+ reviews"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Hero image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image (replaces SVG tube if uploaded)"
+    },
+    {
+      "type": "color",
+      "id": "art_bg_color",
+      "label": "Art background color",
+      "default": "#F6EFE3"
+    },
+    {
+      "type": "header",
+      "content": "SVG tube text (used only if no hero image)"
+    },
+    {
+      "type": "text",
+      "id": "tube_wordmark",
+      "label": "Wordmark",
+      "default": "NEVRA"
+    },
+    {
+      "type": "text",
+      "id": "tube_subtitle",
+      "label": "Subtitle",
+      "default": "DAILY COMFORT CREAM"
+    },
+    {
+      "type": "text",
+      "id": "tube_usage",
+      "label": "Usage",
+      "default": "FOR RESTLESS FEET & LEGS"
+    },
+    {
+      "type": "text",
+      "id": "tube_size",
+      "label": "Size",
+      "default": "3.4 FL OZ \u00b7 100 ML"
+    },
+    {
+      "type": "header",
+      "content": "Floating tags"
+    },
+    {
+      "type": "text",
+      "id": "chip_text",
+      "label": "Chip text",
+      "default": "New formula"
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_icon",
+      "label": "Badge icon (optional)"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "30-night\nguarantee"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Trust badge",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon (optional, replaces SVG)"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Text",
+          "default": "30-night guarantee"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        {
+          "type": "trust",
+          "settings": {
+            "label": "30-night guarantee"
+          }
+        },
+        {
+          "type": "trust",
+          "settings": {
+            "label": "Skip or cancel anytime"
+          }
+        },
+        {
+          "type": "trust",
+          "settings": {
+            "label": "Botanical formula"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

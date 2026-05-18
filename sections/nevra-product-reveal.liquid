@@ -1,0 +1,59 @@
+<section>
+  <div class="wrap reveal reveal-up">
+    <div class="reveal-art">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.headline | strip_html | escape }}" style="width:100%;height:auto;display:block;border-radius:var(--radius-lg)">
+      {%- else -%}
+        <div class="reveal-art-placeholder" style="background:var(--sand);aspect-ratio:1;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;color:var(--grey)">Add product image in editor</div>
+      {%- endif -%}
+    </div>
+    <div class="reveal-copy">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+      <p style="color:var(--grey);font-size:18px;line-height:1.7">{{ section.settings.body }}</p>
+      <a href="{% render 'nevra-pdp-url' %}" class="btn btn-primary reveal-cta">{{ section.settings.cta_text }} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product reveal",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Product image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Meet Nevra"
+    },
+    {
+      "type": "richtext",
+      "id": "headline",
+      "label": "Headline",
+      "default": "<p>A daily comfort cream, designed for the way you actually live.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>Massage a quarter-size amount into feet, calves, and legs at bedtime\u2014or whenever the restlessness starts. Botanical, lightweight, scent-soft.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA text",
+      "default": "Shop Nevra"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product reveal"
+    }
+  ]
+}
+{% endschema %}

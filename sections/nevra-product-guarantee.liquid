@@ -1,0 +1,48 @@
+<section class="guarantee">
+  <div class="narrow center reveal-up">
+    {%- if section.settings.icon != blank -%}
+      <img src="{{ section.settings.icon | image_url: width: 120 }}" alt="" style="width:60px;height:60px;margin-bottom:20px">
+    {%- else -%}
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="1.5" style="margin-bottom:20px"><path d="M12 22s8-5 8-12V4l-8-2-8 2v6c0 7 8 12 8 12Z"/></svg>
+    {%- endif -%}
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2 class="display">{{ section.settings.headline }}</h2>
+    <p style="color:var(--grey);font-size:18px;line-height:1.7;margin-top:14px">{{ section.settings.body }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP guarantee",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "Icon (optional)"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our promise"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "30 nights, risk-free."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>If Nevra isn't the gentlest comfort cream you've tried, send it back\u2014even empty\u2014within 30 nights. We refund every penny.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDP guarantee"
+    }
+  ]
+}
+{% endschema %}

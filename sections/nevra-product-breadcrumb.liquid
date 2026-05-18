@@ -1,0 +1,50 @@
+<div class="wrap">
+  <div class="breadcrumb">
+    <a href="{{ section.settings.crumb_1_url | default: '/' }}">{{ section.settings.crumb_1_label }}</a>
+    <span class="sep">/</span>
+    <a href="{{ section.settings.crumb_2_url | default: '/collections/all' }}">{{ section.settings.crumb_2_label }}</a>
+    <span class="sep">/</span>
+    <span style="color:var(--navy);font-weight:600">{{ section.settings.current }}</span>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PDP breadcrumb",
+  "settings": [
+    {
+      "type": "text",
+      "id": "crumb_1_label",
+      "label": "Crumb 1 label",
+      "default": "Home"
+    },
+    {
+      "type": "url",
+      "id": "crumb_1_url",
+      "label": "Crumb 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "crumb_2_label",
+      "label": "Crumb 2 label",
+      "default": "Shop"
+    },
+    {
+      "type": "url",
+      "id": "crumb_2_url",
+      "label": "Crumb 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "current",
+      "label": "Current page",
+      "default": "Daily Comfort Cream"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDP breadcrumb"
+    }
+  ]
+}
+{% endschema %}

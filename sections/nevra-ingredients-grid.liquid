@@ -1,0 +1,123 @@
+<section class="ingredients" id="ingredients">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+    </div>
+    <div class="ing-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ingredient' -%}
+          <div class="ing-card reveal-up" {{ block.shopify_attributes }}>
+            <div class="ing-image" style="background:{{ block.settings.bg_color | default: '#EFE7DC' }}">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.name | escape }}" style="width:100%;height:100%;object-fit:cover">
+              {%- endif -%}
+            </div>
+            <div class="ing-body">
+              <h3>{{ block.settings.name }}</h3>
+              <p class="ing-role">{{ block.settings.role }}</p>
+              <p>{{ block.settings.description }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ingredients",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Inside the tube"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Hero ingredients, gently dosed."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Tile background",
+          "default": "#EFE7DC"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Magnesium"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role",
+          "default": "Mineral support"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Your muscles run on it."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Ingredients",
+      "blocks": [
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Magnesium",
+            "role": "Mineral support",
+            "description": "Your muscles run on it. We deliver it topically, in a form that absorbs cleanly."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Menthol",
+            "role": "Cooling sensation",
+            "description": "A gentle, recognizable cool\u2014never sharp, never numbing."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Arnica",
+            "role": "Botanical comfort",
+            "description": "Used for centuries in topical wellness; we use a calming infusion."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lavender oil",
+            "role": "Scent profile",
+            "description": "A whisper, not a perfume. Soft and sleep-friendly."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

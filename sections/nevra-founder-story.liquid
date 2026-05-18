@@ -1,0 +1,21 @@
+<section class="founder">
+  <div class="wrap founder-grid">
+    <div class="founder-portrait">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 800 }}" alt="{{ section.settings.name | escape }}" style="width:100%;height:auto;border-radius:var(--radius-lg)">
+      {%- else -%}
+        <div style="background:var(--sand);aspect-ratio:4/5;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;color:var(--grey)">Add founder photo</div>
+      {%- endif -%}
+    </div>
+    <div class="founder-copy">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+      <p style="color:var(--grey);font-size:18px;line-height:1.7">{{ section.settings.body }}</p>
+      {%- if section.settings.signoff != blank -%}<p class="founder-sig">{{ section.settings.signoff }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{"name":"Founder story","settings":[{"type":"image_picker","id":"image","label":"Founder photo"},{"type":"text","id":"eyebrow","label":"Eyebrow","default":"From the founder"},{"type":"text","id":"headline","label":"Headline","default":"I made Nevra for myself first."},{"type":"text","id":"name","label":"Founder name","default":"Mira K."},{"type":"richtext","id":"body","label":"Body","default":"<p>For 12 years I tried every cream, every supplement. Nothing fit into my nights the way I needed. So I started in my kitchen, with chemists and herbalists, until we built something I could share.</p>"},{"type":"text","id":"signoff","label":"Signoff","default":"— Mira, founder"}],"presets":[{"name":"Founder story"}]}
+{% endschema %}

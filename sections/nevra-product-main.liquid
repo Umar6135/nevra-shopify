@@ -1,0 +1,84 @@
+<section class="pdp nevra-product-main">
+  <div class="wrap pdp-grid">
+    <div class="gallery">
+      <div class="gallery-main" id="galleryMain">
+        {%- if product.media.size > 0 -%}
+          {%- for media in product.media -%}
+            <div class="slide{% if forloop.first %} active{% endif %}" data-slide="{{ forloop.index0 }}">
+              {%- if media.media_type == 'image' -%}
+                <img src="{{ media | image_url: width: 1400 }}" alt="{{ media.alt | default: product.title | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" style="width:100%;height:100%;object-fit:cover;display:block">
+              {%- else -%}
+                {{ media | media_tag: image_size: '1400x' }}
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}{%- if block.type == 'placeholder_slide' -%}
+            <div class="slide{% if forloop.first %} active{% endif %}" data-slide="{{ forloop.index0 }}" style="{% if block.settings.bg_color != blank %}background:{{ block.settings.bg_color }}{% endif %}" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 1400 }}" alt="{{ block.settings.alt | escape }}" style="width:100%;height:100%;object-fit:cover">
+              {%- else -%}
+                <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--grey)">Upload product images</div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}{%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="info">
+      {%- if section.settings.show_reviews -%}
+        <div class="info-eyebrow"><span class="stars">{{ section.settings.stars }}</span> <span class="rating-count">{{ section.settings.review_count }}</span></div>
+      {%- endif -%}
+      <h1 class="display">{{ product.title | default: 'Product title' }}</h1>
+      {%- if section.settings.tagline != blank -%}<p class="info-sub">{{ section.settings.tagline }}</p>{%- endif -%}
+
+      {%- form 'product', product, id: 'product-form', class: 'product-form nevra-product-form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {%- unless product.has_only_default_variant -%}
+          <div class="picks" role="radiogroup" aria-label="Variants">
+            {%- for variant in product.variants -%}
+              <button type="button" class="pick variant-pick {% if variant == product.selected_or_first_available_variant %}active{% endif %} {% if variant.available == false %}is-soldout{% endif %}" role="radio" data-variant-id="{{ variant.id }}" data-variant-price="{{ variant.price | money }}" data-variant-available="{{ variant.available }}">
+                <div class="pick-qty">{{ variant.title }}</div>
+                <div class="pick-price">{{ variant.price | money }}</div>
+                {%- if variant.compare_at_price > variant.price -%}<div class="pick-strike">{{ variant.compare_at_price | money }}</div>{%- endif -%}
+                {%- unless variant.available -%}<div class="pick-note">Sold out</div>{%- endunless -%}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+        {%- if product.selling_plan_groups.size > 0 -%}
+          <div class="sub-toggle" role="tablist">
+            <button type="button" class="sub-btn active" data-mode="sub">{{ section.settings.subscribe_label }}</button>
+            <button type="button" class="sub-btn" data-mode="once">{{ section.settings.onetime_label }}</button>
+          </div>
+          <select name="selling_plan" id="selling-plan-select" class="nevra-selling-plan" hidden>
+            <option value="">{{ section.settings.onetime_label }}</option>
+            {%- for group in product.selling_plan_groups -%}{%- for plan in group.selling_plans -%}
+              <option value="{{ plan.id }}">{{ plan.name }}</option>
+            {%- endfor -%}{%- endfor -%}
+          </select>
+        {%- endif -%}
+        <div class="price-block">
+          <span class="price-primary" id="pricePrimary">{{ product.selected_or_first_available_variant.price | money }}</span>
+          {%- if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price -%}
+            <span class="price-strike" id="priceStrike">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>
+          {%- endif -%}
+        </div>
+        <div class="qty-row" style="display:flex;align-items:center;gap:12px;margin:12px 0"><label for="Quantity" style="font-size:14px;color:var(--grey)">Qty</label><input type="number" id="Quantity" name="quantity" value="1" min="1" style="width:72px;padding:8px 10px;border:1px solid var(--hair);border-radius:8px"></div>
+        <button type="submit" name="add" class="btn btn-primary" id="atcBtn" style="display:block;width:100%" {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>{%- if product.selected_or_first_available_variant.available -%}{{ section.settings.atc_text }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}</button>
+        {%- if section.settings.show_dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+      {%- endform -%}
+
+      {%- if section.settings.show_trust -%}<div class="trust-row">{%- for block in section.blocks -%}{%- if block.type == 'trust' -%}<span class="trust-item" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>{%- endif -%}{%- endfor -%}</div>{%- endif -%}
+
+      <ul class="highlights">{%- for block in section.blocks -%}{%- if block.type == 'highlight' -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}{%- endfor -%}</ul>
+
+      {%- for block in section.blocks -%}{%- case block.type -%}{%- when 'accordion' -%}<div class="nevra-acc" {{ block.shopify_attributes }}><details class="nevra-acc-item"><summary class="acc-q"><span>{{ block.settings.heading }}</span></summary><div class="acc-a">{{ block.settings.content }}</div></details></div>{%- when '@app' -%}{% render block %}{%- endcase -%}{%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{"name":"Product main (Nevra)","tag":"section","class":"nevra-section","settings":[{"type":"checkbox","id":"show_reviews","label":"Show rating row","default":true},{"type":"text","id":"stars","label":"Stars","default":"★ ★ ★ ★ ★"},{"type":"text","id":"review_count","label":"Review count","default":"4,287 reviews"},{"type":"text","id":"tagline","label":"Tagline","default":"For restless feet and legs · 100ml"},{"type":"text","id":"subscribe_label","label":"Subscribe label","default":"Subscribe & Save"},{"type":"text","id":"onetime_label","label":"One-time label","default":"One-time"},{"type":"text","id":"atc_text","label":"ATC text","default":"Add to Cart"},{"type":"checkbox","id":"show_dynamic_checkout","label":"Show dynamic checkout","default":true},{"type":"checkbox","id":"show_trust","label":"Show trust row","default":true}],"blocks":[{"type":"placeholder_slide","name":"Placeholder slide","limit":6,"settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"alt","label":"Alt","default":"Nevra product"},{"type":"color","id":"bg_color","label":"Background","default":"#EFE7DC"}]},{"type":"trust","name":"Trust item","settings":[{"type":"image_picker","id":"icon","label":"Icon"},{"type":"text","id":"text","label":"Text","default":"30-night guarantee"}]},{"type":"highlight","name":"Highlight","settings":[{"type":"text","id":"text","label":"Text","default":"Magnesium + menthol botanicals"}]},{"type":"accordion","name":"Accordion","settings":[{"type":"text","id":"heading","label":"Heading","default":"How to use"},{"type":"richtext","id":"content","label":"Content","default":"<p>Apply nightly to feet and lower legs.</p>"}]},{"type":"@app"}],"presets":[{"name":"Product main (Nevra)","blocks":[{"type":"placeholder_slide","settings":{"alt":"Hero jar","bg_color":"#EFE7DC"}},{"type":"trust","settings":{"text":"Free shipping over $50"}},{"type":"trust","settings":{"text":"30-night guarantee"}},{"type":"trust","settings":{"text":"Skip or cancel anytime"}},{"type":"highlight","settings":{"text":"Magnesium + menthol botanicals"}},{"type":"highlight","settings":{"text":"Sinks in within seconds"}},{"type":"accordion","settings":{"heading":"How to use","content":"<p>Massage a quarter-size amount into feet and lower legs before bed.</p>"}},{"type":"accordion","settings":{"heading":"Ingredients","content":"<p>Magnesium chloride, menthol, arnica, lavender oil.</p>"}}]}]}
+{% endschema %}

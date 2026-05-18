@@ -1,0 +1,94 @@
+<section class="numbers">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+    </div>
+    <div class="numbers-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+          <div class="stat reveal-up" {{ block.shopify_attributes }}>
+            <div class="stat-num">{{ block.settings.value }}</div>
+            <div class="stat-label">{{ block.settings.label }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stats / numbers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "By the numbers"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Comfort that adds up."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Number/value",
+          "default": "92%"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "reported relief"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Stats / numbers",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "value": "92%",
+            "label": "reported nightly relief"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "30",
+            "label": "night money-back trial"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "4,287",
+            "label": "verified five-star reviews"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "botanical, vegan, cruelty-free"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

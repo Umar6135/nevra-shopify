@@ -1,0 +1,13 @@
+<section class="final">
+  <div class="narrow center reveal-up">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2 class="display">{{ section.settings.headline }}</h2>
+    {%- if section.settings.subhead != blank -%}<p style="color:var(--grey);font-size:18px;margin-top:14px">{{ section.settings.subhead }}</p>{%- endif -%}
+    <a href="#" class="btn btn-primary" style="margin-top:24px">{{ section.settings.cta_text }} — <span id="finalCtaPrice">${{ section.settings.cta_price }}</span></a>
+    {%- if section.settings.note != blank -%}<p style="color:var(--grey-soft);font-size:14px;margin-top:18px">{{ section.settings.note }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{"name":"Product final CTA","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Tonight could be different"},{"type":"text","id":"headline","label":"Headline","default":"Start your 30-night Nevra trial."},{"type":"textarea","id":"subhead","label":"Subhead"},{"type":"text","id":"cta_text","label":"CTA text","default":"Add to Cart"},{"type":"number","id":"cta_price","label":"CTA price","default":84},{"type":"text","id":"note","label":"Note","default":"30-night money-back guarantee · skip or cancel anytime"}],"presets":[{"name":"Product final CTA"}]}
+{% endschema %}

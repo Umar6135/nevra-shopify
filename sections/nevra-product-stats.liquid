@@ -1,0 +1,73 @@
+<section class="stats">
+  <div class="wrap stats-grid">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'stat' -%}
+        <div class="stat-card reveal-up" {{ block.shopify_attributes }}>
+          <div class="stat-num">{{ block.settings.value }}</div>
+          <div class="stat-label">{{ block.settings.label }}</div>
+          {%- if block.settings.source != blank -%}<div class="stat-source">{{ block.settings.source }}</div>{%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP stats",
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "92%"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "reported relief"
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Source (optional)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "PDP stats",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "value": "92%",
+            "label": "reported nightly relief"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "3.4\u00d7",
+            "label": "more comfort vs. magnesium pills"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "30",
+            "label": "night money-back trial"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

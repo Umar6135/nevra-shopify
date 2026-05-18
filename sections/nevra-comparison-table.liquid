@@ -1,0 +1,140 @@
+<section class="compare">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card compare-before reveal-up">
+        <h3>{{ section.settings.before_title }}</h3>
+        <ul>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'before_item' -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div class="compare-card compare-after reveal-up">
+        <h3>{{ section.settings.after_title }}</h3>
+        <ul>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'after_item' -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comparison",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why Nevra"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "What changes when you switch."
+    },
+    {
+      "type": "text",
+      "id": "before_title",
+      "label": "Before column title",
+      "default": "Without Nevra"
+    },
+    {
+      "type": "text",
+      "id": "after_title",
+      "label": "After column title",
+      "default": "With Nevra"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "before_item",
+      "name": "\"Before\" item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Tossing and turning until 2 a.m."
+        }
+      ]
+    },
+    {
+      "type": "after_item",
+      "name": "\"After\" item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Asleep before midnight."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Comparison",
+      "blocks": [
+        {
+          "type": "before_item",
+          "settings": {
+            "text": "Tingling, burning, restless legs at night"
+          }
+        },
+        {
+          "type": "before_item",
+          "settings": {
+            "text": "Compression socks that don't actually help"
+          }
+        },
+        {
+          "type": "before_item",
+          "settings": {
+            "text": "Magnesium pills that take weeks to feel"
+          }
+        },
+        {
+          "type": "before_item",
+          "settings": {
+            "text": "Waking up tired and frustrated"
+          }
+        },
+        {
+          "type": "after_item",
+          "settings": {
+            "text": "Calm legs, calm mind, within minutes"
+          }
+        },
+        {
+          "type": "after_item",
+          "settings": {
+            "text": "A nightly ritual you actually look forward to"
+          }
+        },
+        {
+          "type": "after_item",
+          "settings": {
+            "text": "Botanicals that absorb in seconds"
+          }
+        },
+        {
+          "type": "after_item",
+          "settings": {
+            "text": "Waking up like you actually rested"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

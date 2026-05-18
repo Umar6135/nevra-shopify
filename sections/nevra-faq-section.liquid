@@ -1,0 +1,97 @@
+<section class="faq" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+    </div>
+    <div class="faq-list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'item' -%}
+          <div class="faq-item" {{ block.shopify_attributes }}>
+            <button class="faq-q">
+              <span>{{ block.settings.question }}</span>
+              <svg class="faq-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><line x1="12" y1="5" x2="12" y2="19"/></svg>
+            </button>
+            <div class="faq-a">{{ block.settings.answer }}</div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Common questions"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Everything you might want to know."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "FAQ item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How quickly will I feel it?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Most people feel the cooling sensation within minutes and notice the calming effect over the first 3\u20135 nights of consistent use.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 30,
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "question": "How quickly will I feel it?",
+            "answer": "<p>Most people feel the cooling sensation within minutes and notice the calming effect over the first 3\u20135 nights of consistent use.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Is it safe for daily use?",
+            "answer": "<p>Yes. Nevra is formulated for nightly application on healthy skin. As with any topical, patch-test first if you have sensitivities.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "Will it stain sheets?",
+            "answer": "<p>No. Nevra absorbs cleanly in seconds and leaves no oily residue.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "question": "How do I cancel?",
+            "answer": "<p>From your account or one click in any order email. No emails, no calls, no hoops.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

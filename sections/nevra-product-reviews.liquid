@@ -1,0 +1,194 @@
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+      <div class="rating-strip">
+        <span class="stars">{{ section.settings.stars }}</span>
+        <span class="rating-num">{{ section.settings.rating }}</span>
+        <span class="rating-count">{{ section.settings.count }}</span>
+      </div>
+      <div class="review-filters">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'filter' -%}
+            <button class="chip {% if forloop.first %}active{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.label }}</button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="review-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'review' -%}
+          <div class="review-card reveal-up" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <div class="review-image"><img src="{{ block.settings.image | image_url: width: 600 }}" alt="" style="width:100%;border-radius:var(--radius)"></div>
+            {%- endif -%}
+            <div class="review-stars">{{ block.settings.stars }}</div>
+            <h4>{{ block.settings.title }}</h4>
+            <p>{{ block.settings.body }}</p>
+            <div class="review-meta">
+              {%- if block.settings.avatar != blank -%}
+                <img src="{{ block.settings.avatar | image_url: width: 80 }}" alt="" width="32" height="32" style="border-radius:50%">
+              {%- endif -%}
+              <span><strong>{{ block.settings.author }}</strong>{%- if block.settings.verified -%} · <span style="color:var(--sage)">Verified buyer</span>{%- endif -%}</span>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Reviews"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "4,287 verified five-star reviews."
+    },
+    {
+      "type": "text",
+      "id": "stars",
+      "label": "Stars",
+      "default": "\u2605 \u2605 \u2605 \u2605 \u2605"
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Rating",
+      "default": "4.9 / 5"
+    },
+    {
+      "type": "text",
+      "id": "count",
+      "label": "Count",
+      "default": "4,287 reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "filter",
+      "name": "Filter chip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "All"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Review photo (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Reviewer avatar (optional)"
+        },
+        {
+          "type": "text",
+          "id": "stars",
+          "label": "Stars",
+          "default": "\u2605 \u2605 \u2605 \u2605 \u2605"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Worth the hype"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "I'd given up on creams. Three nights with Nevra and I forgot what restless legs felt like."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Jamie L."
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified buyer",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "max_blocks": 40,
+  "presets": [
+    {
+      "name": "PDP reviews",
+      "blocks": [
+        {
+          "type": "filter",
+          "settings": {
+            "label": "All"
+          }
+        },
+        {
+          "type": "filter",
+          "settings": {
+            "label": "Most helpful"
+          }
+        },
+        {
+          "type": "filter",
+          "settings": {
+            "label": "With photos"
+          }
+        },
+        {
+          "type": "filter",
+          "settings": {
+            "label": "Most recent"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "First quiet nights in years",
+            "body": "I've tried compression, magnesium, the works. Nevra is the only thing that actually quieted my legs.",
+            "author": "Margaret P."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Feels like a real product",
+            "body": "Sinks in fast, the scent is subtle, and the relief shows up within minutes.",
+            "author": "Devon C."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Both of us use it now",
+            "body": "Started for my restless feet. Now my partner keeps a tube on the nightstand too.",
+            "author": "Anna T."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

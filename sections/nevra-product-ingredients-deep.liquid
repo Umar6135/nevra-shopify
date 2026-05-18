@@ -1,0 +1,31 @@
+<section class="ing-deep" id="ingredients">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+      {%- if section.settings.intro != blank -%}<p style="color:var(--grey);max-width:680px;margin:18px auto 0;font-size:18px;line-height:1.7">{{ section.settings.intro }}</p>{%- endif -%}
+    </div>
+    <div class="ing-deep-list">
+      {%- for block in section.blocks -%}{%- if block.type == 'ing' -%}
+        <div class="ing-deep-row reveal-up" {{ block.shopify_attributes }}>
+          <div class="ing-deep-image">
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.name | escape }}" style="width:100%;border-radius:16px">
+            {%- else -%}
+              <div style="background:var(--sand);aspect-ratio:1;border-radius:16px"></div>
+            {%- endif -%}
+          </div>
+          <div class="ing-deep-copy">
+            <h3>{{ block.settings.name }}</h3>
+            <p class="ing-deep-role">{{ block.settings.role }}</p>
+            <p>{{ block.settings.description }}</p>
+          </div>
+        </div>
+      {%- endif -%}{%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{"name":"Ingredients deep dive","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"What's inside"},{"type":"text","id":"headline","label":"Headline","default":"Every ingredient earns its place."},{"type":"textarea","id":"intro","label":"Intro"}],"blocks":[{"type":"ing","name":"Ingredient","settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"name","label":"Name","default":"Magnesium chloride"},{"type":"text","id":"role","label":"Role","default":"Topical mineral"},{"type":"richtext","id":"description","label":"Description","default":"<p>The mineral your muscles run on, delivered topically in a clean, gentle form.</p>"}]}],"max_blocks":16,"presets":[{"name":"Ingredients deep dive","blocks":[{"type":"ing","settings":{"name":"Magnesium chloride","role":"Topical mineral","description":"<p>The mineral your muscles run on, delivered topically.</p>"}},{"type":"ing","settings":{"name":"Menthol","role":"Cooling agent","description":"<p>A clean, recognizable cool.</p>"}},{"type":"ing","settings":{"name":"Arnica extract","role":"Botanical comfort","description":"<p>Used for centuries in topical wellness.</p>"}},{"type":"ing","settings":{"name":"Lavender oil","role":"Scent + calm","description":"<p>A whisper, not a perfume.</p>"}}]}]}
+{% endschema %}

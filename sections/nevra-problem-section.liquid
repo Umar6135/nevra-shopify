@@ -1,0 +1,38 @@
+<section class="problem">
+  <div class="narrow center reveal-up">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2 class="display" style="font-size:clamp(28px,4.5vw,52px)">{{ section.settings.headline }}</h2>
+    <p style="color:var(--grey);font-size:18px;line-height:1.7;margin-top:18px">{{ section.settings.body }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Problem",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why we made it"
+    },
+    {
+      "type": "richtext",
+      "id": "headline",
+      "label": "Headline",
+      "default": "<p>The tingling, the burning, the restless feelings\u2014the ones that wait until you lie down.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>You've tried compression socks, magnesium, the stretches. You're not imagining it, and you're not alone\u2014millions of people feel exactly what you feel. We made Nevra for the kind of nights that aren't easy.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Problem"
+    }
+  ]
+}
+{% endschema %}

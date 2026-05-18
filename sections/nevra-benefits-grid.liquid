@@ -1,0 +1,106 @@
+<section class="benefits">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+    </div>
+    <div class="benefits-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'benefit' -%}
+          <div class="benefit-card reveal-up" {{ block.shopify_attributes }}>
+            <div class="benefit-icon">
+              {%- if block.settings.icon != blank -%}
+                <img src="{{ block.settings.icon | image_url: width: 80 }}" alt="" width="40" height="40">
+              {%- else -%}
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-5 8-12V4l-8-2-8 2v6c0 7 8 12 8 12Z"/></svg>
+              {%- endif -%}
+            </div>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.body }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Benefits",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Why people love it"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Built for the night you've been waiting for."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon (optional)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Fast-absorbing"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "Sinks in within seconds. No greasy residue, no sticky sheets."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Benefits",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Fast-absorbing",
+            "body": "Sinks in within seconds. No greasy residue, no sticky sheets."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Calming botanicals",
+            "body": "Magnesium, menthol, arnica, and lavender for a clean, gentle finish."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Made for nighttime",
+            "body": "Designed for the moment your day stops and your legs start."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Subscription-friendly",
+            "body": "One pump, every night. Skip or cancel anytime, no questions asked."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

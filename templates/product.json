@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "nevra-product-breadcrumb": { "type": "nevra-product-breadcrumb", "settings": {} },
+    "nevra-product-main": { "type": "nevra-product-main", "settings": {}, "blocks": { "b0":{"type":"placeholder_slide","settings":{"alt":"Hero jar","bg_color":"#EFE7DC"}}, "b1":{"type":"trust","settings":{"text":"Free shipping over $50"}}, "b2":{"type":"trust","settings":{"text":"30-night guarantee"}}, "b3":{"type":"trust","settings":{"text":"Skip or cancel anytime"}}, "b4":{"type":"highlight","settings":{"text":"Magnesium + menthol botanicals"}}, "b5":{"type":"highlight","settings":{"text":"Sinks in within seconds"}}, "b6":{"type":"accordion","settings":{"heading":"How to use","content":"<p>Massage a quarter-size amount into feet and lower legs.</p>"}}, "b7":{"type":"accordion","settings":{"heading":"Ingredients","content":"<p>Magnesium chloride, menthol, arnica, lavender oil.</p>"}} }, "block_order": ["b0","b1","b2","b3","b4","b5","b6","b7"] },
+    "nevra-product-benefits-row": { "type": "nevra-product-benefits-row", "settings": {} },
+    "nevra-product-press": { "type": "nevra-product-press", "settings": {} },
+    "nevra-product-stats": { "type": "nevra-product-stats", "settings": {} },
+    "nevra-product-story-section": { "type": "nevra-product-story-section", "settings": {} },
+    "nevra-product-ritual": { "type": "nevra-product-ritual", "settings": {} },
+    "nevra-product-ps": { "type": "nevra-product-ps", "settings": {} },
+    "nevra-product-how-to-use": { "type": "nevra-product-how-to-use", "settings": {} },
+    "nevra-product-comparison": { "type": "nevra-product-comparison", "settings": {} },
+    "nevra-product-ingredients-deep": { "type": "nevra-product-ingredients-deep", "settings": {} },
+    "nevra-product-reviews": { "type": "nevra-product-reviews", "settings": {} },
+    "nevra-product-sub-value": { "type": "nevra-product-sub-value", "settings": {} },
+    "nevra-product-ugc-carousel": { "type": "nevra-product-ugc-carousel", "settings": {} },
+    "nevra-product-founder": { "type": "nevra-product-founder", "settings": {} },
+    "nevra-product-guarantee": { "type": "nevra-product-guarantee", "settings": {} },
+    "nevra-product-faq": { "type": "nevra-product-faq", "settings": {} },
+    "nevra-product-final": { "type": "nevra-product-final", "settings": {} }
+  },
+  "order": ["nevra-product-breadcrumb","nevra-product-main","nevra-product-benefits-row","nevra-product-press","nevra-product-stats","nevra-product-story-section","nevra-product-ritual","nevra-product-ps","nevra-product-how-to-use","nevra-product-comparison","nevra-product-ingredients-deep","nevra-product-reviews","nevra-product-sub-value","nevra-product-ugc-carousel","nevra-product-founder","nevra-product-guarantee","nevra-product-faq","nevra-product-final"]
+}

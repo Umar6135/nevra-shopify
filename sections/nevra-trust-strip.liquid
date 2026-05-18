@@ -1,0 +1,112 @@
+<div class="press-strip">
+  <div class="wrap">
+    <div class="press-label">{{ section.settings.label }}</div>
+    <div class="press-row">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'mark' -%}
+          {%- if block.settings.logo != blank -%}
+            <img class="press-mark" src="{{ block.settings.logo | image_url: width: 240 }}" alt="{{ block.settings.text | escape }}" {{ block.shopify_attributes }} style="max-height:28px;width:auto">
+          {%- else -%}
+            <span class="press-mark {{ block.settings.style }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Press strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "As featured in"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mark",
+      "name": "Press mark",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Name (used if no logo)",
+          "default": "Publication"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Text style",
+          "options": [
+            {
+              "value": "italic",
+              "label": "Italic"
+            },
+            {
+              "value": "caps",
+              "label": "All caps"
+            },
+            {
+              "value": "serif-bold",
+              "label": "Serif bold"
+            }
+          ],
+          "default": "italic"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Press strip",
+      "blocks": [
+        {
+          "type": "mark",
+          "settings": {
+            "text": "The Quiet Edit",
+            "style": "italic"
+          }
+        },
+        {
+          "type": "mark",
+          "settings": {
+            "text": "Slow Living",
+            "style": "caps"
+          }
+        },
+        {
+          "type": "mark",
+          "settings": {
+            "text": "The Daily Ritual",
+            "style": "serif-bold"
+          }
+        },
+        {
+          "type": "mark",
+          "settings": {
+            "text": "Hearth & Calm",
+            "style": "italic"
+          }
+        },
+        {
+          "type": "mark",
+          "settings": {
+            "text": "Wellness Lane",
+            "style": "caps"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

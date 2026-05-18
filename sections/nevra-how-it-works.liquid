@@ -1,0 +1,96 @@
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="head reveal-up">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="display">{{ section.settings.headline }}</h2>
+    </div>
+    <div class="how-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          <div class="how-step reveal-up" {{ block.shopify_attributes }}>
+            <div class="how-num">{{ forloop.index }}</div>
+            {%- if block.settings.image != blank -%}
+              <div class="how-image" style="margin:16px 0"><img src="{{ block.settings.image | image_url: width: 480 }}" alt="" style="width:100%;border-radius:var(--radius)"></div>
+            {%- endif -%}
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.body }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How it works",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "How it works"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "A nightly ritual, in three quiet steps."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Apply"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "Massage a quarter-size amount into feet and lower legs before bed."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "How it works",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Apply",
+            "body": "Massage a quarter-size amount into feet and lower legs before bed."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Absorb",
+            "body": "Nevra sinks in within seconds. No reapplying. No washing off."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Rest",
+            "body": "Slide into bed and let the botanicals work while you wind down."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

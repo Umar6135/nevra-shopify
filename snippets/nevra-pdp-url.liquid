@@ -1,0 +1,17 @@
+{%- comment -%}
+  Outputs the URL the homepage CTAs should link to.
+  Resolution order:
+    1. Theme setting: settings.featured_product (admin can pick any product)
+    2. Product with handle 'nevra' (if you create one)
+    3. Page with handle 'pdp' (preview, see README)
+    4. Hardcoded /products/nevra fallback
+{%- endcomment -%}
+{%- if settings.featured_product != blank -%}
+  {{- settings.featured_product.url -}}
+{%- elsif all_products['nevra'] != blank and all_products['nevra'].handle != '' -%}
+  {{- all_products['nevra'].url -}}
+{%- elsif pages['pdp'] != blank and pages['pdp'].handle != '' -%}
+  {{- pages['pdp'].url -}}
+{%- else -%}
+  /products/nevra
+{%- endif -%}

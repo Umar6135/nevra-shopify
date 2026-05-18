@@ -1,0 +1,14 @@
+{%- comment -%}
+  Usage:
+    {% render 'nevra-accordion-item', heading: 'How to use', content: '<p>...</p>', open: false %}
+{%- endcomment -%}
+{%- assign acc_id = 'nevra-acc-' | append: heading | handle | append: '-' | append: forloop.index0 -%}
+<details class="nevra-acc-item" {% if open %}open{% endif %}>
+  <summary class="nevra-acc-q acc-q faq-q" aria-controls="{{ acc_id }}">
+    <span>{{ heading }}</span>
+    {% render 'nevra-icon', name: 'plus', size: 22 %}
+  </summary>
+  <div class="nevra-acc-a faq-a acc-a" id="{{ acc_id }}">
+    {{ content }}
+  </div>
+</details>

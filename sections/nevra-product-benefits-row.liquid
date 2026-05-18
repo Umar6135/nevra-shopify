@@ -1,0 +1,73 @@
+<section class="benefits-row">
+  <div class="wrap benefits-row-grid">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'benefit' -%}
+        <div class="benefit-pill reveal-up" {{ block.shopify_attributes }}>
+          <div class="benefit-pill-icon">
+            {%- if block.settings.icon != blank -%}<img src="{{ block.settings.icon | image_url: width: 60 }}" alt="" width="30" height="30">{%- else -%}
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="9 12 12 15 17 9"/></svg>
+            {%- endif -%}
+          </div>
+          <div class="benefit-pill-text">{{ block.settings.text }}</div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "PDP benefits row",
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon (optional)"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Fast-absorbing"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "PDP benefits row",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "text": "Fast-absorbing"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "text": "Botanical formula"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "text": "30-night guarantee"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "text": "Subscribe & save"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

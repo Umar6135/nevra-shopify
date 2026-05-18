@@ -1,0 +1,73 @@
+<div class="press">
+  <div class="wrap press-inner">
+    <span class="press-label">{{ section.settings.label }}</span>
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'mark' -%}
+        {%- if block.settings.logo != blank -%}
+          <img src="{{ block.settings.logo | image_url: width: 200 }}" alt="{{ block.settings.text | escape }}" {{ block.shopify_attributes }} style="max-height:24px">
+        {%- else -%}
+          <span class="press-mark" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "PDP press strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Featured in"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mark",
+      "name": "Press mark",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo (optional)"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Name",
+          "default": "Publication"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "PDP press strip",
+      "blocks": [
+        {
+          "type": "mark",
+          "settings": {
+            "text": "The Quiet Edit"
+          }
+        },
+        {
+          "type": "mark",
+          "settings": {
+            "text": "Slow Living"
+          }
+        },
+        {
+          "type": "mark",
+          "settings": {
+            "text": "Hearth & Calm"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
